@@ -1,0 +1,132 @@
+renderView:
+  - type: div
+    attributes:
+      class: "min-h-screen bg-gray-100"
+    content:
+      # Welcome header
+      - type: div
+        attributes:
+          class: "bg-white shadow border-b"
+        content:
+          - type: div
+            attributes:
+              class: "container mx-auto px-4 py-12 text-center"
+            content:
+              - type: h1
+                attributes:
+                  class: "text-4xl font-bold text-gray-900 mb-4"
+                content: ~.welcome.title
+              - type: p
+                attributes:
+                  class: "text-xl text-gray-600 max-w-2xl mx-auto"
+                content: ~.welcome.subtitle
+
+      # Main content with ExampleList
+      - type: div
+        attributes:
+          class: "py-12"
+        content:
+          - type: ReactiveJsonSubroot
+            rjOptions:
+              rjBuildUrl: "/components/ExampleList.yaml"
+              dataOverride: ~.exampleList
+
+      # Profile links section
+      - type: div
+        attributes:
+          class: "bg-white py-12"
+        content:
+          - type: div
+            attributes:
+              class: "container mx-auto px-4 text-center"
+            content:
+              - type: h2
+                attributes:
+                  class: "text-2xl font-bold text-gray-900 mb-4"
+                content: "Dynamic Page Examples"
+              - type: p
+                attributes:
+                  class: "text-gray-600 mb-8 max-w-2xl mx-auto"
+                content: "These profile pages demonstrate how Reactive-JSON loads content from external data sources. Each profile uses the same template but displays different data dynamically."
+              - type: div
+                attributes:
+                  class: "grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto"
+                content:
+                  - type: a
+                    attributes:
+                      class: "block p-6 bg-gray-50 rounded-lg border hover:bg-gray-100 transition-colors no-underline"
+                      href: "/profile/1"
+                    content:
+                      - type: div
+                        attributes:
+                          class: "text-xl font-semibold text-gray-900 mb-2"
+                        content: "👩‍💻 Sarah Martinez"
+                      - type: div
+                        attributes:
+                          class: "text-gray-600"
+                        content: "Frontend Developer"
+                  
+                  - type: a
+                    attributes:
+                      class: "block p-6 bg-gray-50 rounded-lg border hover:bg-gray-100 transition-colors no-underline"
+                      href: "/profile/2"
+                    content:
+                      - type: div
+                        attributes:
+                          class: "text-xl font-semibold text-gray-900 mb-2"
+                        content: "👨‍💻 Alex Johnson"
+                      - type: div
+                        attributes:
+                          class: "text-gray-600"
+                        content: "Backend Developer"
+                  
+                  - type: a
+                    attributes:
+                      class: "block p-6 bg-gray-50 rounded-lg border hover:bg-gray-100 transition-colors no-underline"
+                      href: "/profile/3"
+                    content:
+                      - type: div
+                        attributes:
+                          class: "text-xl font-semibold text-gray-900 mb-2"
+                        content: "🎨 Emma Chen"
+                      - type: div
+                        attributes:
+                          class: "text-gray-600"
+                        content: "UI/UX Designer"
+
+templates:
+
+data:
+  welcome:
+    title: "Reactive-JSON Starter Template"
+    subtitle: "Build dynamic web applications using YAML configurations. This template provides a foundation for your Reactive-JSON projects."
+  
+  exampleList:
+    title: "Getting Started"
+    description: "Explore these resources to learn and start building with Reactive-JSON."
+    items:
+      - title: "Documentation"
+        subtitle: "Complete Guide"
+        description: "Explore the comprehensive documentation to learn everything about Reactive-JSON components, patterns, and advanced features."
+        buttonLabel: "Read Docs"
+        buttonType: "link"
+        buttonHref: "https://reactive-json.ea-lab.io"
+        buttonHidden: false
+      
+      - title: "GitHub Repository"
+        subtitle: "Open Source"
+        description: "Check out the source code, contribute to the project, report issues, and see the latest developments on GitHub."
+        buttonLabel: "View on GitHub"
+        buttonType: "link"
+        buttonHref: "https://github.com/Ealab-collab/reactive-json"
+        buttonHidden: false
+      
+      - title: "EA-Lab"
+        subtitle: "Development Studio"
+        description: "Discover EA-Lab, the innovative development studio behind Reactive-JSON and other cutting-edge web technologies."
+        buttonLabel: "Visit EA-Lab"
+        buttonType: "link"
+        buttonHref: "https://ea-lab.io"
+        buttonHidden: false
+      
+

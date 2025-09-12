@@ -1,0 +1,82 @@
+renderView:
+  - type: div
+    attributes:
+      class: "container mx-auto px-4 py-8"
+    content:
+      # List header
+      - type: div
+        attributes:
+          class: "mb-8 text-center"
+        content:
+          - type: h2
+            attributes:
+              class: "text-3xl font-bold text-gray-900 mb-4"
+            content: ~.title
+          - type: p
+            attributes:
+              class: "text-gray-600 max-w-2xl mx-auto"
+            content: ~.description
+            actions:
+              - what: hide
+                when: ~.description
+                isEmpty: true
+
+      # Cards grid
+      - type: div
+        attributes:
+          class: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        content:
+          - type: Switch
+            content: ~.items
+            singleOption:
+              load: cardItem
+
+templates:
+  cardItem:
+    - type: ReactiveJsonSubroot
+      rjOptions:
+        rjBuildUrl: "/components/ExampleCard.yaml"
+        dataOverride:
+          title: ~.title
+          subtitle: ~.subtitle
+          description: ~.description
+          buttonLabel: ~.buttonLabel
+          buttonType: ~.buttonType
+          buttonHref: ~.buttonHref
+          buttonHidden: ~.buttonHidden
+
+data:
+  title: "Example List"
+  description: "This list demonstrates how to repeat ExampleCard components with different data for each instance."
+  items:
+    - title: "First Card"
+      subtitle: "Card number 1"
+      description: "Here is the first demonstration card with its own content and custom button."
+      buttonLabel: "View Details"
+      buttonType: "button"
+      buttonHref: "#"
+      buttonHidden: false
+    
+    - title: "Second Card"
+      subtitle: "Card number 2"
+      description: "The second card shows how data can vary between instances, with a different button."
+      buttonLabel: "Learn More"
+      buttonType: "button"
+      buttonHref: "#"
+      buttonHidden: false
+    
+    - title: "Third Card"
+      subtitle: ""
+      description: "This card has no subtitle to demonstrate the conditional hiding system for elements."
+      buttonLabel: "Discover"
+      buttonType: "button"
+      buttonHref: "#"
+      buttonHidden: false
+    
+    - title: "Card without Button"
+      subtitle: "Hide demonstration"
+      description: "This last card demonstrates how to completely hide the button using the action system."
+      buttonLabel: "Invisible"
+      buttonType: "button"
+      buttonHref: "#"
+      buttonHidden: true

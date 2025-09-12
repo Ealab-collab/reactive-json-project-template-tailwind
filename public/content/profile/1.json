@@ -1,0 +1,63 @@
+{
+  "profile": {
+    "name": "Sarah Martinez",
+    "title": "Senior Frontend Developer & Reactive-JSON Expert",
+    "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&crop=face",
+    "email": "sarah.martinez@example.com",
+    "location": "Barcelona, Spain",
+    "skills": [
+      { "name": "Reactive-JSON" },
+      { "name": "React" },
+      { "name": "TypeScript" },
+      { "name": "Vue.js" },
+      { "name": "YAML/JSON" },
+      { "name": "Component Design" },
+      { "name": "CSS Architecture" },
+      { "name": "Performance Optimization" }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Reactive-JSON Documentation",
+      "description": "Complete documentation website built entirely with Reactive-JSON components, showcasing advanced patterns and best practices.",
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop",
+      "technologies": ["Reactive-JSON", "YAML", "CSS", "JavaScript"],
+      "url": "https://reactive-json.ea-lab.dev"
+    },
+    {
+      "title": "E-Learning Platform",
+      "description": "Interactive learning platform with dynamic content rendering, user progress tracking, and real-time collaboration features.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop",
+      "technologies": ["React", "Node.js", "WebSocket", "MongoDB"],
+      "url": "https://github.com/sarah-martinez/e-learning"
+    },
+    {
+      "title": "Design System Components",
+      "description": "Comprehensive design system with 50+ reusable components built with Reactive-JSON for enterprise applications.",
+      "image": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
+      "technologies": ["Reactive-JSON", "Storybook", "TypeScript", "Figma"],
+      "url": "https://github.com/sarah-martinez/design-system"
+    },
+    {
+      "title": "Analytics Dashboard",
+      "description": "Real-time analytics dashboard with customizable widgets and advanced data visualization capabilities.",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      "technologies": ["Vue.js", "D3.js", "WebSocket", "Python"],
+      "url": "https://github.com/sarah-martinez/analytics-dashboard"
+    },
+    {
+      "title": "Mobile App Builder",
+      "description": "No-code mobile app builder allowing users to create apps using visual components and YAML configuration.",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop",
+      "technologies": ["React Native", "Reactive-JSON", "Firebase", "Redux"],
+      "url": "https://github.com/sarah-martinez/mobile-builder"
+    },
+    {
+      "title": "Component Library CLI",
+      "description": "Command-line tool for generating, testing, and maintaining Reactive-JSON component libraries with automated documentation.",
+      "image": "https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?w=600&h=400&fit=crop",
+      "technologies": ["Node.js", "CLI", "Jest", "GitHub Actions"],
+      "url": "https://github.com/sarah-martinez/component-cli"
+    }
+  ]
+}

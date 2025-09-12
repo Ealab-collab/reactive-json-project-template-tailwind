@@ -1,0 +1,64 @@
+renderView:
+  - type: div
+    attributes:
+      class: "min-h-screen bg-gray-50 py-12"
+    content:
+      - type: div
+        attributes:
+          class: "container mx-auto px-4"
+        content:
+          - type: h1
+            attributes:
+              class: "text-3xl font-bold text-gray-900 mb-8 text-center"
+            content: "Components Library"
+          
+          - type: p
+            attributes:
+              class: "text-lg text-gray-600 mb-12 text-center max-w-2xl mx-auto"
+            content: "Explore the available Reactive-JSON components in this template. Each component is displayed with its default configuration."
+
+          # ExampleButton
+          - type: div
+            attributes:
+              class: "mb-16"
+            content:
+              - type: h2
+                attributes:
+                  class: "text-2xl font-semibold text-gray-900 mb-6"
+                content: "ExampleButton"
+              
+              - type: ReactiveJsonSubroot
+                rjOptions:
+                  rjBuildUrl: "/components/ExampleButton.yaml"
+
+          # ExampleCard
+          - type: div
+            attributes:
+              class: "mb-16"
+            content:
+              - type: h2
+                attributes:
+                  class: "text-2xl font-semibold text-gray-900 mb-6"
+                content: "ExampleCard"
+              
+              - type: ReactiveJsonSubroot
+                rjOptions:
+                  rjBuildUrl: "/components/ExampleCard.yaml"
+
+          # ExampleList
+          - type: div
+            attributes:
+              class: "mb-16"
+            content:
+              - type: h2
+                attributes:
+                  class: "text-2xl font-semibold text-gray-900 mb-6"
+                content: "ExampleList"
+              
+              - type: ReactiveJsonSubroot
+                rjOptions:
+                  rjBuildUrl: "/components/ExampleList.yaml"
+
+templates:
+
+data:

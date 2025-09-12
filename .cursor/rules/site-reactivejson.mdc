@@ -1,0 +1,247 @@
+---
+alwaysApply: false
+---
+
+# Cursor Rules for Reactive-JSON + Tailwind Project
+
+## Project Architecture
+
+- **Reactive-JSON**: Using YAML to create UI components
+- **Tailwind CSS v4**: Utility-first CSS framework with ESM configuration
+- **React + Vite**: Frontend application
+- **Font**: Montserrat (Google Fonts)
+
+## YAML Component Development Rules
+
+### 1. Component Structure
+
+```yaml
+renderView:
+  - type: ActionDependant_wrapper
+    content: # Component content
+
+templates: # Optional, for repeated elements
+
+data: # Required - demo/placeholder data
+```
+
+**Key points**:
+- Always include a `data` section with placeholders
+- Use `ActionDependant` to wrap content
+- Export via `ReactiveJsonSubroot` with explicit `dataOverride`
+
+### 2. Styling with Tailwind CSS
+
+#### **IDENTIFIED ISSUE** 
+Tailwind **does not scan YAML files**, so classes are not generated in the final CSS.
+
+#### **SOLUTIONS**
+
+| Style Type | Solution | Example |
+|------------|----------|---------|
+| **Complex styles** | CSS classes in `src/index.css` | Hover effects, custom colors |
+| **Structure** | Standard Tailwind classes | `px-4`, `flex`, `grid` (pre-generated) |
+| **Avoid** | Arbitrary classes in YAML | `bg-[rgba(...)]`, `hover:bg-[...]` |
+
+#### **Recommended Example**
+
+```css
+/* src/index.css */
+.custom-card-bg {
+  background-color: rgba(33, 105, 90, 0.1);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.custom-card-bg:hover {
+  background-color: rgba(242, 179, 148, 0.3);
+}
+
+.custom-card-bg:hover .custom-card-title {
+  color: rgb(191, 94, 62);
+}
+```
+
+```yaml
+# Component YAML
+attributes:
+  class: "px-6 py-8 rounded-2xl custom-card-bg"  # Mix Tailwind + custom CSS
+```
+
+### 3. Component Patterns
+
+| Type | Signature | Usage |
+|------|-----------|-------|
+| **Simple element** | `{props}` | Display components |
+| **Element with View** | `{props, path, currentData, datafield}` | Wrappers, containers |
+| **Form element** | `propsDataLocationToPathAndValue` | Form fields |
+| **Action** | `EventDispatcherContext` | Actions/behaviors |
+
+### 4. Data and Templates
+
+#### **Template patterns**
+- `~.value` : Local data (current template)
+- `~~.value` : Global data (root)
+- `~>key` : Nearest search (up the hierarchy)
+- `~~>key` : Global search
+
+#### **DataOverride**
+```yaml
+- type: ReactiveJsonSubroot
+  rjOptions:
+    rjBuildUrl: "/components/Card.yaml"
+    dataOverride:
+      title: ~.article.title      # Explicit mapping
+      image: ~.article.thumbnail  # Always specify fields
+```
+
+#### **Attribute Concatenation Rule**
+
+**IMPORTANT**: Do not use arrays for "concatenation" in HTML attributes (`href`, `class`, `id`, etc.).
+
+**Wrong approach**:
+```yaml
+attributes:
+  href: ["#", ~.id]  # This creates invalid values like "#,section-3"
+```
+
+**Correct approaches**:
+```yaml
+# Option 1: Pre-formed string
+attributes:
+  href: "#section-3"  # Direct string value
+
+# Option 2: Prepare value upstream
+data:
+  id: "section-3"
+  href: "#section-3"  # Pre-calculated in data mapping
+```
+
+**Why this matters**: 
+- Arrays in `content` create multiple successive text nodes (not string concatenation)
+- HTML attributes expect single values (string/boolean/number)
+- Arrays in attributes result in invalid comma-separated values
+
+### 5. File Organization
+
+```
+public/
+├── components/          # Reusable components
+│   ├── Card.yaml
+│   ├── Button.yaml
+│   └── SectionHeader.yaml
+├── pages/              # Complete pages
+│   ├── home.yaml
+│   └── components-library.yaml
+└── ...
+
+src/
+├── config/
+│   └── routes.js       # Routing configuration
+├── index.css           # Custom CSS styles
+└── ...
+```
+
+### 6. Visual Effects
+
+#### **Image zoom (recommended)**
+```yaml
+# Parent
+class: "... group"
+
+# Image  
+class: "... transition-transform duration-300 group-hover:scale-105"
+```
+
+#### **Other effects**
+- **Shadows**: `hover:shadow-md transition-shadow`
+- **Conditional actions**: `hide` action with `when`/`is`
+
+### 7. Width Constraints
+
+#### **Site container class**
+```css
+/* src/index.css */
+.container-site {
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+```
+
+#### **Usage**
+- **Constrained sections**: `<div class="container-site px-4">`
+- **Full-width sections**: External wrapper without constraint, internal content with `.container-site px-4`
+
+## Technical Configuration
+
+### Tailwind config
+```js
+// tailwind.config.js
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+    "./public/**/*.{html,js,yaml,yml}", // Important for YAML
+  ],
+  // ...
+}
+```
+
+### PostCSS for Tailwind v4
+```js
+// postcss.config.js
+import tailwind from "@tailwindcss/postcss";
+import autoprefixer from "autoprefixer";
+
+export default {
+  plugins: [tailwind(), autoprefixer],
+}
+```
+
+### Theme variables
+```css
+/* src/index.css */
+@theme {
+  --color-primary: rgb(29, 105, 92);
+  --color-accent: 235 108 102;
+  --color-card-bg: 33 105 90;
+  --color-card-bg-hover: 242 179 148;
+  --color-card-text-hover: 191 94 62;
+}
+
+:root {
+  --app-font: "Montserrat", sans-serif;
+}
+```
+
+## Debugging
+
+| Issue | Check | Solution |
+|-------|-------|----------|
+| Tailwind styles not working | Classes generated? | Create custom CSS classes |
+| Data problems | Explicit `dataOverride`? | Map all fields |
+| Component invisible | `hide` actions? | Check `when`/`is` conditions |
+| Broken layout | Width constraints? | Use `.container-site` |
+
+## Development Workflow
+
+1. **Create** YAML component with placeholder `data`
+2. **Test** in `/components-library`
+3. **Style** with custom CSS classes if needed
+4. **Integrate** in pages via `ReactiveJsonSubroot`
+5. **Route** update `src/config/routes.js` if new page
+
+## Components Library Page
+
+- **URL**: `/components-library`
+- **File**: `public/pages/components-library.yaml`
+- **Usage**: Test all components with their default data
+- **Structure**: Full-width sections + constrained sections
+
+## Resources
+
+- [Reactive-JSON Documentation](node_modules/@ea-lab/reactive-json-docs/public/rjbuild/docs/)
+- [Tailwind CSS v4](https://tailwindcss.com/docs)
+- [Vite Configuration](https://vitejs.dev/config/)
+
+---

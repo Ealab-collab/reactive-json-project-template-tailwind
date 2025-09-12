@@ -1,0 +1,38 @@
+renderView:
+  # Show button when type is "button"
+  - type: button
+    attributes:
+      class: "px-4 py-2 border rounded"
+      type: "button"
+    content: ~.label
+    actions:
+      - what: hide
+        when: ~.type
+        is: "link"
+      - what: hide  
+        when: ~.hidden
+        is: true
+
+  # Show link when type is "link"
+  - type: a
+    attributes:
+      class: "px-4 py-2 border rounded inline-block no-underline"
+      href: ~.href
+      target: "_blank"
+      rel: "noopener noreferrer"
+    content: ~.label
+    actions:
+      - what: hide
+        when: ~.type
+        isNot: "link"
+      - what: hide
+        when: ~.hidden
+        is: true
+
+templates:
+
+data:
+  label: "Example Button"
+  type: "button"
+  href: "#"
+  hidden: false

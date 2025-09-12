@@ -1,0 +1,201 @@
+renderView:
+  # Page header
+  - type: div
+    attributes:
+      class: "bg-white shadow border-b"
+    content:
+      - type: div
+        attributes:
+          class: "container mx-auto px-4 py-12 text-center"
+        content:
+          - type: h1
+            attributes:
+              class: "text-4xl font-bold text-gray-900 mb-4"
+            content: ~~.profile.name
+          - type: p
+            attributes:
+              class: "text-xl text-gray-600"
+            content: ~~.profile.title
+
+  # Main content
+  - type: div
+    attributes:
+      class: "min-h-screen bg-gray-100 py-12"
+    content:
+      - type: div
+        attributes:
+          class: "container mx-auto px-4"
+        content:
+          - type: div
+            attributes:
+              class: "grid grid-cols-1 lg:grid-cols-3 gap-8"
+            content:
+              # Profile info column
+              - type: div
+                attributes:
+                  class: "lg:col-span-1"
+                content:
+                  - type: div
+                    attributes:
+                      class: "bg-white rounded-lg shadow p-6 border"
+                    content:
+                      # Profile image
+                      - type: img
+                        attributes:
+                          class: "w-32 h-32 rounded-full mx-auto mb-6"
+                          src: ~~.profile.avatar
+                          alt: ~~.profile.name
+                      
+                      # Contact info
+                      - type: div
+                        attributes:
+                          class: "text-center mb-6"
+                        content:
+                          - type: h3
+                            attributes:
+                              class: "text-lg font-semibold text-gray-900 mb-2"
+                            content: "Contact Information"
+                          - type: p
+                            attributes:
+                              class: "text-gray-600 mb-2"
+                            content: ~~.profile.email
+                          - type: p
+                            attributes:
+                              class: "text-gray-600"
+                            content: ~~.profile.location
+
+                      # Skills section
+                      - type: div
+                        content:
+                          - type: h3
+                            attributes:
+                              class: "text-lg font-semibold text-gray-900 mb-4"
+                            content: "Skills"
+                          - type: div
+                            attributes:
+                              class: "flex flex-wrap gap-2"
+                            content:
+                              - type: Switch
+                                content: ~~.profile.skills
+                                singleOption:
+                                  load: skillTag
+
+              # Projects column
+              - type: div
+                attributes:
+                  class: "lg:col-span-2"
+                content:
+                  - type: div
+                    attributes:
+                      class: "mb-8"
+                    content:
+                      - type: h2
+                        attributes:
+                          class: "text-2xl font-bold text-gray-900 mb-6"
+                        content: "Recent Projects"
+                      
+                      # Projects grid
+                      - type: div
+                        attributes:
+                          class: "grid grid-cols-1 md:grid-cols-2 gap-6"
+                        content:
+                          - type: Switch
+                            content: ~~.projects
+                            singleOption:
+                              load: projectCard
+
+templates:
+  skillTag:
+    - type: span
+      attributes:
+        class: "px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full"
+      content: ~.name
+
+  projectCard:
+    - type: div
+      attributes:
+        class: "bg-white rounded-lg shadow p-6 border"
+      content:
+        # Project image
+        - type: img
+          attributes:
+            class: "w-full h-48 object-cover rounded mb-4"
+            src: ~.image
+            alt: ~.title
+        
+        # Project title
+        - type: h3
+          attributes:
+            class: "text-xl font-semibold text-gray-900 mb-2"
+          content: ~.title
+        
+        # Project description
+        - type: p
+          attributes:
+            class: "text-gray-600 mb-4"
+          content: ~.description
+        
+        # Project technologies
+        - type: div
+          attributes:
+            class: "flex flex-wrap gap-2 mb-4"
+          content:
+            - type: Switch
+              content: ~.technologies
+              singleOption:
+                load: techTag
+        
+        # Project link
+        - type: a
+          attributes:
+            class: "px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 inline-block no-underline"
+            href: ~.url
+            target: "_blank"
+            rel: "noopener noreferrer"
+          content: "View Project"
+
+  techTag:
+    - type: span
+      attributes:
+        class: "px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded"
+      content: ~.
+
+# Default data - this can be overridden by external data sources
+data:
+  profile:
+    name: "Alex Developer"
+    title: "Full Stack Developer & UI/UX Designer"
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face"
+    email: "alex@example.com"
+    location: "Paris, France"
+    skills:
+      - { name: "React" }
+      - { name: "JavaScript" }
+      - { name: "Node.js" }
+      - { name: "Reactive-JSON" }
+      - { name: "UI/UX Design" }
+
+  projects:
+    - title: "E-commerce Platform"
+      description: "Modern e-commerce solution built with React and Node.js, featuring real-time inventory management."
+      image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop"
+      technologies: ["React", "Node.js", "MongoDB"]
+      url: "https://github.com/example/ecommerce"
+    
+    - title: "Task Management App"
+      description: "Collaborative task management application with real-time updates and team collaboration features."
+      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop"
+      technologies: ["Vue.js", "Firebase", "Tailwind CSS"]
+      url: "https://github.com/example/taskapp"
+    
+    - title: "Weather Dashboard"
+      description: "Interactive weather dashboard with charts and forecasts using real-time weather data APIs."
+      image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop"
+      technologies: ["JavaScript", "Chart.js", "Weather API"]
+      url: "https://github.com/example/weather"
+    
+    - title: "Reactive-JSON Components"
+      description: "Collection of reusable components built with Reactive-JSON for rapid web development."
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop"
+      technologies: ["Reactive-JSON", "YAML", "CSS"]
+      url: "https://github.com/example/rj-components"

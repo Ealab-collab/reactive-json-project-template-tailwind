@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "name": "Alex Johnson",
+    "title": "Backend Developer & DevOps Engineer",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
+    "email": "alex.johnson@example.com",
+    "location": "Berlin, Germany",
+    "skills": [
+      { "name": "Node.js" },
+      { "name": "Python" },
+      { "name": "Docker" },
+      { "name": "Kubernetes" },
+      { "name": "AWS" },
+      { "name": "MongoDB" },
+      { "name": "PostgreSQL" },
+      { "name": "Redis" }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Microservices Platform",
+      "description": "Scalable microservices platform with Docker and Kubernetes, handling 1M+ requests per day with auto-scaling capabilities.",
+      "image": "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=600&h=400&fit=crop",
+      "technologies": ["Node.js", "Docker", "Kubernetes", "AWS"],
+      "url": "https://github.com/alex-johnson/microservices"
+    },
+    {
+      "title": "Real-time Chat API",
+      "description": "High-performance chat API with WebSocket support, Redis for message queuing, and horizontal scaling capabilities.",
+      "image": "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=600&h=400&fit=crop",
+      "technologies": ["Node.js", "Socket.io", "Redis", "MongoDB"],
+      "url": "https://github.com/alex-johnson/chat-api"
+    },
+    {
+      "title": "CI/CD Pipeline Automation",
+      "description": "Complete DevOps pipeline with automated testing, deployment, and monitoring using GitLab CI and AWS infrastructure.",
+      "image": "https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=600&h=400&fit=crop",
+      "technologies": ["GitLab CI", "AWS", "Terraform", "Ansible"],
+      "url": "https://github.com/alex-johnson/devops-pipeline"
+    },
+    {
+      "title": "Database Migration Tool",
+      "description": "Cross-database migration tool supporting PostgreSQL, MongoDB, and MySQL with data validation and rollback features.",
+      "image": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&h=400&fit=crop",
+      "technologies": ["Python", "PostgreSQL", "MongoDB", "MySQL"],
+      "url": "https://github.com/alex-johnson/db-migrator"
+    }
+  ]
+}

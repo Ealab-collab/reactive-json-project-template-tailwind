@@ -1,0 +1,42 @@
+{
+  "profile": {
+    "name": "Emma Chen",
+    "title": "UI/UX Designer & Creative Director",
+    "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face",
+    "email": "emma.chen@example.com",
+    "location": "Tokyo, Japan",
+    "skills": [
+      { "name": "Figma" },
+      { "name": "Adobe Creative Suite" },
+      { "name": "Sketch" },
+      { "name": "InVision" },
+      { "name": "User Research" },
+      { "name": "Prototyping" },
+      { "name": "Design Systems" },
+      { "name": "Accessibility Design" }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Mobile Banking App",
+      "description": "Complete redesign of a mobile banking application with focus on accessibility and user experience for elderly users.",
+      "image": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop",
+      "technologies": ["Figma", "User Research", "Prototyping", "Accessibility"],
+      "url": "https://dribbble.com/emma-chen/banking-app"
+    },
+    {
+      "title": "E-commerce Design System",
+      "description": "Comprehensive design system with 200+ components for a major e-commerce platform, ensuring consistency across teams.",
+      "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+      "technologies": ["Figma", "Design Tokens", "Component Library", "Documentation"],
+      "url": "https://dribbble.com/emma-chen/design-system"
+    },
+    {
+      "title": "SaaS Dashboard Interface",
+      "description": "Modern dashboard interface for a B2B SaaS platform with complex data visualization and customizable widgets.",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      "technologies": ["Sketch", "Data Visualization", "User Testing", "Responsive Design"],
+      "url": "https://dribbble.com/emma-chen/saas-dashboard"
+    }
+  ]
+}

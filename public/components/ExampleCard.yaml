@@ -1,0 +1,57 @@
+renderView:
+  - type: div
+    attributes:
+      class: "bg-white rounded-lg shadow p-6 border"
+    content:
+      # Header with title
+      - type: div
+        attributes:
+          class: "mb-4"
+        content:
+          - type: h3
+            attributes:
+              class: "text-xl font-bold text-gray-900 mb-2"
+            content: ~.title
+          - type: p
+            attributes:
+              class: "text-gray-600 text-sm"
+            content: ~.subtitle
+            actions:
+              - what: hide
+                when: ~.subtitle
+                isEmpty: true
+      
+      # Main content
+      - type: div
+        attributes:
+          class: "mb-6"
+        content:
+          - type: p
+            attributes:
+              class: "text-gray-700 leading-relaxed"
+            content: ~.description
+
+      # Button section
+      - type: div
+        attributes:
+          class: "flex justify-end"
+        content:
+          - type: ReactiveJsonSubroot
+            rjOptions:
+              rjBuildUrl: "/components/ExampleButton.yaml"
+              dataOverride:
+                label: ~.buttonLabel
+                type: ~.buttonType
+                href: ~.buttonHref
+                hidden: ~.buttonHidden
+
+templates:
+
+data:
+  title: "Example Card"
+  subtitle: "Card component demonstration"
+  description: "This card demonstrates how to use the ExampleButton component inside a card. It shows integration between Reactive-JSON components."
+  buttonLabel: "Action"
+  buttonType: "button"
+  buttonHref: "#"
+  buttonHidden: false
