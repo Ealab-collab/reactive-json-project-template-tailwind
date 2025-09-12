@@ -1,3 +1,23 @@
+# Components library.
+# This page is used to display the available components in the Reactive-JSON library.
+# When adding a new component, add it to the list of components below:
+# - add the name of the component
+# - then include the component.
+#
+# Example:
+# - type: div
+#   attributes:
+#     class: "mb-16"
+#   content:
+#     - type: h2
+#       attributes:
+#         class: "text-2xl font-semibold text-gray-900 mb-6"
+#       content: "ExampleButton"
+#     - type: ReactiveJsonSubroot
+#       rjOptions:
+#         rjBuildUrl: "/components/ExampleButton.yaml"
+#
+# Do not set custom data in this library; we only want to show the components in their default configuration.
 renderView:
   - type: div
     attributes:
@@ -17,6 +37,7 @@ renderView:
               class: "text-lg text-gray-600 mb-12 text-center max-w-2xl mx-auto"
             content: "Explore the available Reactive-JSON components in this template. Each component is displayed with its default configuration."
 
+          # Insert your components here.
           # ExampleButton
           - type: div
             attributes:
