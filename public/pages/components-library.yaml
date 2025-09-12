@@ -9,9 +9,7 @@
 #   attributes:
 #     class: "mb-16"
 #   content:
-#     - type: h2
-#       attributes:
-#         class: "text-2xl font-semibold text-gray-900 mb-6"
+#     - load: componentName
 #       content: "ExampleButton"
 #     - type: ReactiveJsonSubroot
 #       rjOptions:
@@ -43,9 +41,7 @@ renderView:
             attributes:
               class: "mb-16"
             content:
-              - type: h2
-                attributes:
-                  class: "text-2xl font-semibold text-gray-900 mb-6"
+              - load: componentName
                 content: "ExampleButton"
               
               - type: ReactiveJsonSubroot
@@ -57,9 +53,7 @@ renderView:
             attributes:
               class: "mb-16"
             content:
-              - type: h2
-                attributes:
-                  class: "text-2xl font-semibold text-gray-900 mb-6"
+              - load: componentName
                 content: "ExampleCard"
               
               - type: ReactiveJsonSubroot
@@ -71,9 +65,7 @@ renderView:
             attributes:
               class: "mb-16"
             content:
-              - type: h2
-                attributes:
-                  class: "text-2xl font-semibold text-gray-900 mb-6"
+              - load: componentName
                 content: "ExampleList"
               
               - type: ReactiveJsonSubroot
@@ -81,5 +73,10 @@ renderView:
                   rjBuildUrl: "/components/ExampleList.yaml"
 
 templates:
+  componentName:
+    type: h2
+    attributes:
+      class: "text-2xl font-semibold text-gray-900 mb-6"
+    content: ""
 
 data:
